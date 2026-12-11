@@ -1,51 +1,555 @@
 ---
 layout: page
-title: Embodied Agents for Everyday Life Workshop at CHI 2027
+title: Embodied Agents Workshop at CHI 2027
+# Organizer photos go in assets/events/2027-chi-workshop/; leave `photo` empty to show a placeholder.
+organizers:
+  - name: Violet Han
+    website: https://violethan.com
+    role: PhD Student
+    affiliation: HCII, Carnegie Mellon University
+    photo: /assets/events/2027-chi-workshop/organizer--violet-han.jpg
+  - name: Wendy Ju
+    website: https://wendyju.com
+    role: Professor
+    affiliation: Information Science, Cornell Tech
+    photo: /assets/events/2027-chi-workshop/organizer--wendy-ju.jpg
+  - name: Pedro Lopes
+    website: https://plopes.org
+    role: Associate Professor
+    affiliation: Computer Science, University of Chicago
+    photo: /assets/events/2027-chi-workshop/organizer--pedro-lopes.jpg
+  - name: Jürgen Steimle
+    website: https://hci.cs.uni-saarland.de/people/juergen-steimle/
+    role: Professor
+    affiliation: Computer Science, Saarland University
+    photo: /assets/events/2027-chi-workshop/organizer--juergen-steimle.jpg
+  - name: Ken Nakagaki
+    website: https://axlab.cs.uchicago.edu
+    role: Assistant Professor
+    affiliation: Computer Science, University of Chicago
+    photo: /assets/events/2027-chi-workshop/organizer--ken-nakagaki.jpg
+  - name: Yun Ho
+    website: https://yunho7464.github.io/
+    role: PhD Student
+    affiliation: Computer Science, University of Chicago
+    photo: /assets/events/2027-chi-workshop/organizer--yun-ho.jpg
+  - name: Nikolas Martelaro
+    website: https://www.nikmartelaro.com
+    role: Associate Professor
+    affiliation: HCII, Carnegie Mellon University
+    photo: /assets/events/2027-chi-workshop/organizer--nikolas-martelaro.jpg
+  - name: Sean Andrist
+    website: https://seanandrist.com
+    role: Principal Researcher
+    affiliation: Microsoft Research
+    photo: /assets/events/2027-chi-workshop/organizer--sean-andrist.jpg
+  - name: Yonatan Bisk
+    website: https://yonatanbisk.com
+    role: Leonardo Associate Professor
+    affiliation: LTI, Carnegie Mellon University
+    photo: /assets/events/2027-chi-workshop/organizer--yonatan-bisk.jpg
+  - name: Ryo Suzuki
+    website: https://ryosuzuki.org
+    role: Assistant Professor
+    affiliation: ATLAS Institute &amp; CS, University of Colorado Boulder
+    photo: /assets/events/2027-chi-workshop/organizer--ryo-suzuki.jpg
+  - name: Alexandra Ion
+    website: http://alexandraion.com/
+    role: Assistant Professor
+    affiliation: HCII, Carnegie Mellon University
+    photo: /assets/people/2021-Alexandra-Ion.jpg
 ---
 
+<style>
+/* Page-scoped styles: CHI 2027 Embodied Agents workshop (alt design) */
+body { overflow-x: clip; }
+.ea { --g: #99ff00; --ink: #0b0b0b; --muted: #666; --line: #e4e4e4; --soft: #f5f5f2; }
+.ea, .ea p { text-align: left; }
+.ea p { margin-bottom: 14px; }
+.ea-bleed { margin-left: calc(50% - 50vw); margin-right: calc(50% - 50vw); padding-left: calc(50vw - 50%); padding-right: calc(50vw - 50%); }
+.ea-wrap { width: 100%; }
+.ea h2 { font-size: 34px; line-height: 1.1; margin: 0 0 22px; letter-spacing: .3px; }
+.ea-sec { padding: 84px 0 0; scroll-margin-top: 60px; }
+.ea-kicker { display: inline-flex; align-items: center; gap: 10px; font-family: 'Roboto Condensed', sans-serif; font-size: 13px; letter-spacing: 3px; text-transform: uppercase; color: var(--ink); margin-bottom: 10px; }
+.ea-kicker b { display: inline-block; background: var(--g); padding: 2px 7px; font-weight: 700; letter-spacing: 1px; }
+
+/* ---------- Hero ---------- */
+.ea-hero { position: relative; padding-top: 32px; }
+.ea-hero::after { display: none; content: ''; position: absolute; inset: 0; background-image: radial-gradient(rgba(0,0,0,.13) 1.2px, transparent 1.3px); background-size: 22px 22px; mask-image: linear-gradient(115deg, transparent 35%, #000 100%); -webkit-mask-image: linear-gradient(115deg, transparent 35%, #000 100%); pointer-events: none; }
+.ea-hero .ea-wrap { position: relative; z-index: 1; }
+.ea-tag { display: inline-block; background: var(--ink); color: #fff; font-family: 'Roboto Condensed', sans-serif; font-size: 14px; letter-spacing: 3px; text-transform: uppercase; padding: 5px 12px; }
+.ea-hero h1 { font-size: 54px; line-height: 1.08; letter-spacing: .5px; margin: 22px 0 20px; max-width: 980px; color: var(--ink); }
+.ea-hero h1 .ea-h1-sub { display: block; font-size: .5em; font-weight: 400; letter-spacing: 1.5px; line-height: 1.2; margin-top: 12px; padding-left: 14px; border-left: 6px solid var(--g); }
+.ea-hero h1 em { font-style: normal; display: inline; background: var(--g); color: var(--ink); font-weight: 400; padding: 0 8px; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+.ea-sub { font-size: 20px; line-height: 1.45; font-weight: 300; max-width: 760px; color: var(--ink); margin-bottom: 34px; }
+.ea-hero-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+.ea-btn { display: inline-flex; align-items: center; gap: 8px; padding: 14px 22px; border: 2px solid var(--ink); font-size: 13px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; color: var(--ink); text-decoration: none; line-height: 1; transition: transform .15s, box-shadow .15s, background .15s, color .15s; background: transparent; }
+.ea-btn ion-icon { font-size: 18px; }
+.ea-btn:hover { background: var(--ink); color: #fff; }
+.ea-btn--dark { background: var(--ink); color: #fff; }
+.ea-btn--dark:hover { background: var(--g); color: var(--ink); }
+.ea-btn.is-disabled { opacity: .45; pointer-events: none; }
+.ea-count { display: inline-flex; align-items: baseline; gap: 8px; margin-left: 8px; font-family: 'Roboto Condensed', sans-serif; color: var(--ink); }
+.ea-count strong { font-size: 34px; line-height: 1; background: var(--g); padding: 2px 8px; }
+.ea-count span { font-size: 14px; letter-spacing: 1.5px; text-transform: uppercase; }
+
+/* Facts card overlapping hero */
+.ea-facts { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 3px solid var(--ink); border-bottom: none; margin-top: 52px; }
+.ea-fact { padding: 16px 18px 16px 0; }
+.ea-fact + .ea-fact { padding-left: 18px; }
+.ea-fact + .ea-fact { border-left: 1px solid var(--line); }
+.ea-fact-label { font-size: 11px; letter-spacing: 1.8px; text-transform: uppercase; color: var(--muted); display: flex; align-items: center; gap: 6px; }
+.ea-fact-label ion-icon { font-size: 15px; color: var(--ink); }
+.ea-fact-value { font-family: 'Roboto Condensed', sans-serif; font-size: 21px; font-weight: 700; line-height: 1.2; margin-top: 6px; }
+.ea-fact-value small { display: block; font-family: 'Roboto', sans-serif; font-size: 13px; font-weight: 400; color: var(--muted); margin-top: 3px; }
+.ea-fact-value mark { background: var(--g); padding: 0 4px; }
 
 
-<h1>Embodied Agents for Everyday Life: Mapping the Design Space and Grand Challenges</h1>
+/* Sticky nav */
+.ea-nav { position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.94); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin-top: 44px; }
+.ea-nav .ea-wrap { display: flex; align-items: center; gap: 4px; overflow-x: auto; scrollbar-width: none; }
+.ea-nav .ea-wrap a:first-child { padding-left: 0; }
+.ea-nav a { font-size: 12px; font-weight: 700; letter-spacing: 1.4px; text-transform: uppercase; color: var(--ink); text-decoration: none; padding: 16px 12px; white-space: nowrap; border-bottom: 3px solid transparent; }
+.ea-nav a:hover, .ea-nav a.is-active { border-bottom-color: var(--g); }
+.ea-nav .ea-nav-cta { margin-left: auto; background: var(--ink); color: #fff; padding: 9px 14px; border: none; }
+.ea-nav .ea-nav-cta:hover { background: var(--g); color: var(--ink); }
 
-<p>
-<strong>Workshop at <a href="https://uist.acm.org/2024/">ACM CHI 2027</a> in Pittsburgh, Pennsylvania.</strong>
-<br>
-Registration and Participation information will follow, stay tuned!
-</p>
+/* Figure */
+.ea-figure { margin: 56px 0 0; }
+.ea-figure img { width: 100%; display: block; }
+.ea-caption { font-size: 13px; line-height: 1.5; color: var(--muted); margin-top: 10px; max-width: 820px; }
 
-<h2>Workshop organizers</h2>
-<p>
-VIOLET YINUO HAN, Carnegie Mellon University, USA <br>
-WENDY JU, Cornell Tech, USA <br>
-PEDRO LOPES, University of Chicago, USA <br>
-JÜRGEN STEIMLE, Saarland University, Germany <br>
-KEN NAKAGAKI, University of Chicago, USA <br>
-YUN HO, University of Chicago, USA <br>
-NIKOLAS MARTELARO, Carnegie Mellon University, USA <br>
-SEAN ANDRIST, Microsoft Research, USA <br>
-YONATAN BISK, Carnegie Mellon University, USA <br>
-RYO SUZUKI, University of Colorado Boulder, USA <br>
-ALEXANDRA ION, Carnegie Mellon University, USA
-</p>
+/* About */
+.ea-about { display: grid; grid-template-columns: 1fr 2.4fr; gap: 48px; align-items: start; border-top: 3px solid var(--ink); padding-top: 28px; }
+.ea-about-head h2 { margin-bottom: 0; }
+.ea-about .ea-lead { font-size: 21px; line-height: 1.55; margin-bottom: 20px; }
+.ea-qs { list-style: none; margin: 0 0 22px; padding: 14px 22px; counter-reset: q; background: var(--soft); border-left: 6px solid var(--g); }
+.ea-qs li { counter-increment: q; position: relative; padding: 8px 0 8px 44px; font-size: 17px; font-weight: 500; line-height: 1.45; }
+.ea-qs li::before { content: counter(q, decimal-leading-zero); position: absolute; left: 0; top: 10px; font-size: 12px; letter-spacing: 1px; background: var(--g); padding: 0 5px; line-height: 1.6; }
+.ea-lead { font-size: 18px; line-height: 1.65; font-weight: 300; }
+
+/* Theme cards */
+.ea-cards { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+.ea-card { background: var(--soft); padding: 26px 30px 26px; border-top: 3px solid var(--ink); transition: transform .18s, box-shadow .18s, border-color .18s, background .18s; }
+.ea-card:hover { transform: translateY(-3px); box-shadow: 0 12px 28px rgba(0,0,0,.08); }
+.ea-card-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.ea-card-num { font-family: 'Roboto Condensed', sans-serif; font-size: 13px; letter-spacing: 2px; color: var(--muted); }
+.ea-card-icon { width: 36px; height: 36px; background: var(--g); color: var(--ink); display: flex; align-items: center; justify-content: center; font-size: 19px; transition: background .18s, color .18s; }
+.ea-card:hover .ea-card-icon { background: var(--ink); color: var(--g); }
+.ea-card-title { font-family: 'Roboto Condensed', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.15; }
+.ea-card-q { font-weight: 700; font-size: 16px; line-height: 1.4; margin: 6px 0 10px; }
+.ea-card p { font-size: 15.5px; line-height: 1.55; color: #3a3a3a; margin: 0; }
+
+/* Outcomes */
+.ea-outputs { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); }
+.ea-output { padding: 26px 26px 24px; }
+.ea-output + .ea-output { border-left: 2px solid var(--ink); }
+.ea-output-num { font-family: 'Roboto Condensed', sans-serif; font-size: 52px; font-weight: 700; line-height: .9; color: var(--ink); -webkit-text-stroke: 0; }
+.ea-output-num span { background: var(--g); padding: 0 8px; }
+.ea-output-title { font-family: 'Roboto Condensed', sans-serif; font-size: 22px; font-weight: 700; margin: 18px 0 6px; }
+.ea-output p { font-size: 15px; line-height: 1.55; margin: 0; color: #333; }
+
+/* CFP: dark band */
+.ea-dark { background: var(--soft); color: var(--ink); padding-top: 84px; padding-bottom: 84px; margin-top: 84px; }
+.ea-dark h2, .ea-dark .ea-kicker { color: var(--ink); }
+.ea-dark .ea-kicker b { color: var(--ink); }
+.ea-dark p { color: #333; }
+.ea-dark strong { color: var(--ink); }
+.ea-cfp { display: grid; grid-template-columns: 6fr 5fr; gap: 48px; align-items: start; }
+.ea-steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+.ea-steps li { counter-increment: s; display: grid; grid-template-columns: 44px 1fr; gap: 14px; padding: 16px 0; border-top: 1px solid #ddd; font-size: 16px; line-height: 1.5; color: #444; }
+.ea-steps li::before { content: counter(s); width: 44px; height: 44px; background: var(--g); color: var(--ink); font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+.ea-steps b { color: var(--ink); display: block; font-family: 'Roboto Condensed', sans-serif; font-size: 19px; }
+.ea-dark .ea-btn { color: var(--ink); border-color: var(--ink); }
+.ea-dark .ea-btn--g { background: var(--ink); color: #fff; border-color: var(--ink); }
+.ea-dark-btns { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+/* Timeline */
+.ea-timeline { display: grid; grid-template-columns: repeat(4, 1fr); margin-top: 64px; position: relative; }
+.ea-timeline::before { content: ''; position: absolute; top: 9px; left: 0; right: 0; height: 2px; background: var(--ink); }
+.ea-step { position: relative; padding: 34px 18px 0 0; }
+.ea-step::before { content: ''; position: absolute; top: 0; left: 0; width: 20px; height: 20px; background: #fff; border: 2px solid var(--ink); box-sizing: border-box; }
+.ea-step.is-key::before { background: var(--g); box-shadow: 0 0 0 5px rgba(153,255,0,.35); }
+.ea-step-date { font-family: 'Roboto Condensed', sans-serif; font-size: 24px; font-weight: 700; line-height: 1.15; color: var(--ink); }
+.ea-step.is-key .ea-step-date span { background: var(--g); padding: 0 4px; }
+.ea-step-label { font-size: 14px; color: var(--muted); line-height: 1.4; margin-top: 4px; }
+
+/* Program */
+.ea-bar { display: flex; height: 92px; border: 2px solid var(--ink); margin: 8px 0 10px; }
+.ea-seg { position: relative; padding: 10px 10px; border-right: 1px solid rgba(0,0,0,.18); overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; min-width: 0; transition: filter .15s; }
+.ea-seg:last-child { border-right: none; }
+.ea-seg:hover { filter: brightness(.95); }
+.ea-seg-t { font-size: 11px; letter-spacing: .5px; color: rgba(0,0,0,.6); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.ea-seg-n { font-family: 'Roboto Condensed', sans-serif; font-weight: 700; font-size: 15px; line-height: 1.15; }
+.ea-seg.s-a { background: #fff; }
+.ea-seg.s-b { background: #e9e9e3; }
+.ea-seg.s-break { background: repeating-linear-gradient(45deg, #eee, #eee 6px, #fff 6px, #fff 12px); }
+.ea-seg.s-tiny .ea-seg-n, .ea-seg.s-tiny .ea-seg-t { display: none; }
+.ea-bar-scale { display: flex; margin-top: 8px; }
+.ea-bar-scale > div { font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: var(--ink); padding: 0 0 6px 0; border-bottom: 3px solid var(--ink); margin-right: 6px; }
+.ea-bar-scale > div span { color: var(--muted); }
+.ea-bar-scale > .is-gap { border-bottom-color: transparent; }
+.ea-bar-scale > div:last-child { margin-right: 0; }
+.ea-bar-end { text-align: right; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ea-legend { display: flex; gap: 20px; font-size: 13px; color: var(--muted); margin-top: 10px; flex-wrap: wrap; }
+.ea-legend i { display: inline-block; width: 14px; height: 14px; border: 1px solid var(--ink); vertical-align: -2px; margin-right: 6px; }
+.ea-acts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 36px; }
+.ea-act { border-top: 3px solid var(--ink); padding-top: 14px; }
+.ea-act-meta { font-size: 12px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--muted); }
+.ea-act h4 { margin: 4px 0 6px; font-family: 'Roboto Condensed', sans-serif; font-size: 20px; }
+.ea-act p { font-size: 14.5px; line-height: 1.55; color: #333; margin: 0; }
+.ea-after { display: flex; gap: 22px; align-items: flex-start; background: var(--soft); padding: 24px 26px; margin-top: 36px; }
+.ea-after ion-icon { font-size: 34px; flex: none; background: var(--g); padding: 8px; }
+.ea-after h4 { margin: 0 0 6px; font-family: 'Roboto Condensed', sans-serif; font-size: 20px; }
+.ea-after p { margin: 0; font-size: 15px; line-height: 1.55; }
+
+/* Organizers */
+.ea-people { display: grid; grid-template-columns: repeat(6, 1fr); gap: 30px 18px; }
+.ea-person a { color: inherit; text-decoration: none; border: none; display: block; }
+.ea-photo { position: relative; aspect-ratio: 1 / 1; overflow: hidden; background: #ddd; }
+.ea-photo img { width: 100%; height: 100%; object-fit: cover; display: block; margin: 0 !important; transition: transform .35s; }
+.ea-person a:hover .ea-photo img { transform: scale(1.05); }
+.ea-person-name { font-family: 'Roboto Condensed', sans-serif; font-size: 17px; font-weight: 700; line-height: 1.2; margin-top: 12px; display: flex; align-items: center; gap: 4px; }
+.ea-person-name ion-icon { font-size: 14px; opacity: 0; transform: translate(-4px, 2px); transition: all .15s; }
+.ea-person a:hover .ea-person-name ion-icon { opacity: 1; transform: translate(0, 0); }
+.ea-person-aff { font-size: 12.5px; line-height: 1.4; color: var(--muted); margin-top: 3px; }
+
+/* Contact */
+.ea-contact { margin-top: 72px; padding-top: 18px; padding-bottom: 4px; border-top: 1px solid var(--line); }
+.ea-contact .ea-btn { padding: 9px 14px; font-size: 11px; }
+.ea-contact .ea-btn ion-icon { font-size: 15px; }
+.ea-contact .ea-wrap { display: flex; align-items: center; justify-content: space-between; gap: 20px; flex-wrap: wrap; }
+.ea-contact-t { font-family: 'Roboto', sans-serif; font-size: 16px; font-weight: 400; line-height: 1.4; }
+
+/* Reveal on scroll */
+.ea-js .ea-reveal { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.ea-js .ea-reveal.is-in { opacity: 1; transform: none; }
+
+@media (max-width: 960px) {
+  .ea-hero h1 { font-size: 46px; }
+  .ea-about, .ea-cfp { grid-template-columns: 1fr; gap: 28px; }
+  .ea-about { gap: 12px; }
+  .ea-people { grid-template-columns: repeat(4, 1fr); }
+  .ea-acts { grid-template-columns: repeat(2, 1fr); }
+  .ea-facts { grid-template-columns: repeat(2, 1fr); }
+  .ea-fact:nth-child(3) { border-left: none; padding-left: 0; }
+  .ea-fact:nth-child(n+3) { border-top: 1px solid var(--line); }
+}
+@media (max-width: 640px) {
+  .ea-hero h1 { font-size: 34px; }
+  .ea-hero h1 .ea-h1-sub { font-size: .58em; }
+  .ea-sub { font-size: 18px; }
+  .ea h2 { font-size: 27px; }
+  .ea-sec { padding-top: 60px; }
+  .ea-count { margin-left: 0; }
+  .ea-fact-value { font-size: 18px; }
+  .ea-cards, .ea-acts { grid-template-columns: 1fr; }
+  .ea-outputs { grid-template-columns: 1fr; }
+  .ea-output + .ea-output { border-left: none; border-top: 2px solid var(--ink); }
+  .ea-timeline { grid-template-columns: 1fr; gap: 22px; }
+  .ea-timeline::before { top: 0; bottom: 0; left: 9px; right: auto; width: 2px; height: auto; }
+  .ea-step { padding: 0 0 0 40px; }
+  .ea-bar { height: auto; flex-direction: column; }
+  .ea-seg { flex: none !important; border-right: none; border-bottom: 1px solid rgba(0,0,0,.18); flex-direction: row; gap: 12px; justify-content: flex-start; }
+  .ea-seg.s-tiny .ea-seg-n, .ea-seg.s-tiny .ea-seg-t { display: block; }
+  .ea-bar-scale { display: none; }
+  .ea-bar-end { display: none; }
+  .ea-people { grid-template-columns: repeat(2, 1fr); }
+  .ea-contact-t { font-size: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ea-js .ea-reveal { opacity: 1; transform: none; transition: none; }
+  .ea-btn, .ea-card, .ea-photo img { transition: none; }
+}
+</style>
+
+<div class="ea">
+
+<!-- ================= HERO ================= -->
+<section class="ea-hero">
+  <div class="ea-wrap">
+    <span class="ea-tag">CHI 2027 Workshop &middot; Pittsburgh</span>
+    <h1>Embodied Agents for Everyday Life<span class="ea-h1-sub">Mapping the Design Space and Grand Challenges</span></h1>
+    <p class="ea-sub">Agents are about to jump off our screens and take on physical bodies. Join us to map where they belong in everyday life, and what it will take to get them there.</p>
+    <div class="ea-hero-row">
+      <a class="ea-btn ea-btn--dark" href="#call-for-participation"><ion-icon name="create-sharp"></ion-icon>Submit a scenario</a>
+      <a class="ea-btn" target="_blank" href="{{ site.assetsurl }}events/2027-chi-workshop/embodied-agents-chi27-proposal.pdf"><ion-icon name="document-sharp"></ion-icon>Read the proposal</a>
+      <div class="ea-count" id="ea-count" hidden><strong id="ea-days">&ndash;</strong><span>days left to submit</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="ea-wrap">
+  <div class="ea-facts">
+    <div class="ea-fact"><div class="ea-fact-label"><ion-icon name="location-sharp"></ion-icon>Where</div><div class="ea-fact-value"><a class="underlined_link" target="_blank" href="https://chi2027.acm.org/">ACM CHI 2027</a><small>Pittsburgh, PA, USA</small></div></div>
+    <div class="ea-fact"><div class="ea-fact-label"><ion-icon name="calendar-sharp"></ion-icon>When</div><div class="ea-fact-value">May 10&ndash;14, 2027<small>exact day TBA</small></div></div>
+    <div class="ea-fact"><div class="ea-fact-label"><ion-icon name="people-sharp"></ion-icon>Format</div><div class="ea-fact-value">180 min, in person<small>30&ndash;40 participants</small></div></div>
+    <div class="ea-fact"><div class="ea-fact-label"><ion-icon name="alarm-sharp"></ion-icon>Submit by</div><div class="ea-fact-value"><mark>Feb 11, 2027</mark><small>one-page illustrated scenario</small></div></div>
+  </div>
+</div>
+
+<!-- ================= MARQUEE ================= -->
+
+<!-- ================= STICKY NAV ================= -->
+<nav class="ea-nav ea-bleed" aria-label="Page sections">
+  <div class="ea-wrap">
+    <a href="#about">About</a>
+    <a href="#themes">Themes</a>
+    <a href="#outcomes">Outcomes</a>
+    <a href="#call-for-participation">Participate</a>
+    <a href="#program">Program</a>
+    <a href="#organizers">Organizers</a>
+    <a class="ea-nav-cta" href="#call-for-participation">Submit by Feb 11</a>
+  </div>
+</nav>
+
+<div class="ea-wrap">
+
+<figure class="ea-figure ea-reveal">
+  <img src="{{ site.assetsurl }}events/2027-chi-workshop/teaser.jpg" alt="Collage of prior work on embodied agents arranged around three focuses: realizing diverse forms and capabilities, enabling new interaction opportunities, and studying human experiences and values. A friendly agent steps out of a computer screen saying 'let me help you'." />
+  <figcaption class="ea-caption">As agents jump off our screens and take physical bodies, making them desirable in users' everyday lives requires progress across realizing diverse forms and capabilities, enabling new interaction opportunities, and studying human experiences and values.</figcaption>
+</figure>
+
+<!-- ================= ABOUT ================= -->
+<section class="ea-sec" id="about">
+  <div class="ea-about ea-reveal">
+    <div class="ea-about-head">
+      <div class="ea-kicker"><b>01</b>About</div>
+      <h2>About the workshop</h2>
+    </div>
+    <div class="ea-about-body">
+      <p class="ea-lead">Embodied agents span an emerging ecosystem of bodies, from robots to bodily-integrated and environmentally-integrated actuation. As they begin to share our daily lives, three threads must advance hand in hand:</p>
+      <ol class="ea-qs">
+        <li>Which bodies, with which capabilities, fit which everyday tasks and needs?</li>
+        <li>What interactions and systems let them behave intelligently around people?</li>
+        <li>How do we study whether people can live comfortably with them?</li>
+      </ol>
+      <p>This workshop convenes researchers spanning tangible and actuated interfaces, human-robot interaction, human-AI interaction, design, and behavioral science to build shared ground. Through in-person talks, scenario-based discussions, and collective synthesis, participants will seed a design space, name grand challenges for embodied agents in everyday life, and form a community to take them on.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= THEMES ================= -->
+<section class="ea-sec" id="themes">
+  <div class="ea-kicker"><b>02</b>Themes</div>
+  <h2>Questions we will explore</h2>
+  <div class="ea-cards">
+    <div class="ea-card ea-reveal">
+      <div class="ea-card-top"><span class="ea-card-icon"><ion-icon name="home-sharp"></ion-icon></span><span class="ea-card-num">01</span></div>
+      <div class="ea-card-title">Applications</div>
+      <div class="ea-card-q">Where do embodied agents earn their place?</div>
+      <p>In what everyday scenarios does a user need one? Besides benchmark tasks (e.g., laundry folding), what gets overlooked? How do these scenarios cluster into the dimensions of a design space?</p>
+    </div>
+    <div class="ea-card ea-reveal">
+      <div class="ea-card-top"><span class="ea-card-icon"><ion-icon name="body-sharp"></ion-icon></span><span class="ea-card-num">02</span></div>
+      <div class="ea-card-title">Forms &amp; capabilities</div>
+      <div class="ea-card-q">What bodies can agents take?</div>
+      <p>Beyond humanoids and manipulators, agents can live on our skin, move our limbs, animate everyday objects, or reshape spaces. Which embodiment suits which scenario, and what can a body do that a screen cannot? How do we realize them, from sensing, actuation, and fabrication to learning?</p>
+    </div>
+    <div class="ea-card ea-reveal">
+      <div class="ea-card-top"><span class="ea-card-icon"><ion-icon name="chatbubbles-sharp"></ion-icon></span><span class="ea-card-num">03</span></div>
+      <div class="ea-card-title">Interaction gaps</div>
+      <div class="ea-card-q">What can we carry over from digital, physical, and human interaction?</div>
+      <p>How do users direct, correct, and hand off tasks to agents, and what earns them trust and acceptance?</p>
+    </div>
+    <div class="ea-card ea-reveal">
+      <div class="ea-card-top"><span class="ea-card-icon"><ion-icon name="analytics-sharp"></ion-icon></span><span class="ea-card-num">04</span></div>
+      <div class="ea-card-title">Studying &amp; evaluating</div>
+      <div class="ea-card-q">How do we know an agent works in everyday life?</div>
+      <p>How can we study the experience of living with embodied agents before they are deployed? What are the important metrics and key methods?</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= OUTCOMES ================= -->
+<section class="ea-sec" id="outcomes">
+  <div class="ea-kicker"><b>03</b>Outcomes</div>
+  <h2>What we will build together</h2>
+  <div class="ea-outputs ea-reveal">
+    <div class="ea-output">
+      <div class="ea-output-num"><span>1</span></div>
+      <div class="ea-output-title">A design space map</div>
+      <p>Of embodied agents in everyday life, covering use scenarios, forms, capabilities, and technical methods, grounded in participants' scenarios.</p>
+    </div>
+    <div class="ea-output">
+      <div class="ea-output-num"><span>2</span></div>
+      <div class="ea-output-title">Grand challenges</div>
+      <p>For bringing embodied agents to everyday users, distilled into a workshop report and an agenda-setting publication.</p>
+    </div>
+    <div class="ea-output">
+      <div class="ea-output-num"><span>3</span></div>
+      <div class="ea-output-title">A community</div>
+      <p>Of HCI researchers with shared interests in embodied agents, sustained through a mailing list and follow-up gatherings.</p>
+    </div>
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- ================= CFP (dark band) ================= -->
+<section class="ea-dark ea-bleed" id="call-for-participation" style="scroll-margin-top: 50px;">
+  <div class="ea-wrap">
+    <div class="ea-kicker"><b>04</b>Participate</div>
+    <h2>Call for participation</h2>
+    <div class="ea-cfp">
+      <div class="ea-reveal">
+        <p>Researchers and practitioners from academia and industry are invited to apply by submitting <strong>one interaction scenario</strong>: a one-page illustrated vignette of an everyday moment where an embodied agent could help, drawn from your own work or newly proposed.</p>
+        <p>Organizers select submissions for quality, relevance, and diversity of scenarios, embodiments, and perspectives. Accepted scenarios are presented as lightning talks, printed as cards for the mapping activities, and published in an online gallery. Interested participants are invited to contribute to an agenda-setting publication on the resulting design space and grand challenges.</p>
+        <p>We expect 30 to 40 participants. At least one author of each accepted submission must register for the workshop and attend in person. CHI 2027 workshops are open to all conference attendees, so others can also join the scenario discussions, while accepted participants receive priority seating.</p>
+      </div>
+      <div class="ea-reveal">
+        <ol class="ea-steps">
+          <li><div><b>Grab the template</b>A one-page format for your scenario.</div></li>
+          <li><div><b>Illustrate one everyday moment</b>Where an embodied agent could help, from your own work or newly imagined.</div></li>
+          <li><div><b>Submit by Feb 11, 2027</b>Along with a short background survey that helps us mix discussion groups.</div></li>
+        </ol>
+        <div class="ea-dark-btns">
+          <!-- TODO: replace href with the scenario template link and remove is-disabled -->
+          <a class="ea-btn ea-btn--g is-disabled" href="#"><ion-icon name="download-sharp"></ion-icon>Template &middot; soon</a>
+          <!-- TODO: replace href with the submission form link and remove is-disabled -->
+          <a class="ea-btn is-disabled" href="#"><ion-icon name="send-sharp"></ion-icon>Submission form &middot; soon</a>
+        </div>
+      </div>
+    </div>
 
 
-<h2>Abstract</h2>
+    <div class="ea-timeline ea-reveal" id="important-dates">
+      <div class="ea-step is-key"><div class="ea-step-date"><span>Feb 11, 2027</span></div><div class="ea-step-label">Scenario submission deadline</div></div>
+      <div class="ea-step"><div class="ea-step-date">Feb 25, 2027</div><div class="ea-step-label">Notification of acceptance</div></div>
+      <div class="ea-step"><div class="ea-step-date">1 week before</div><div class="ea-step-label">Participant booklet published</div></div>
+      <div class="ea-step"><div class="ea-step-date">May 10&ndash;14, 2027</div><div class="ea-step-label">Workshop at CHI 2027, Pittsburgh (day TBA)</div></div>
+    </div>
+  </div>
+</section>
 
-<p>
-Agents are about to jump off our screens, taking on physical bodies to sense and act in the world around us. They start to span an
-emerging ecosystem of embodiments, from robots to bodily-integrated and environmentally-integrated actuation, making the agent’s
-body itself an open design variable. As such embodied agents begin to share our daily lives, it is a crucial time to ask: Which bodies,
-with which capabilities, fit which everyday tasks and needs? What interactions and systems let them behave intelligently around
-people? And how do we study whether people can live comfortably with them?
-These threads must advance hand in hand. As interest grows across our CHI community, it is crucial to connect research areas and
-build the shared ground to develop deeper insights about situated fit of embodiment form, the capabilities they can offer, and how to
-interact with them. We aim to map the design space, methods, and challenges ahead. This workshop convenes researchers across CHI,
-from tangible and actuated interfaces, human-robot interaction, and human-AI interaction to design and behavioral science, to build
-that shared ground. Through in-person talks, discussions anchored in participants’ scenarios, and collective synthesis, participants
-will seed a design space and name grand challenges for embodied agents in everyday life, and form the community to take them on.
-</p>
+<div class="ea-wrap">
 
+<!-- ================= PROGRAM ================= -->
+<section class="ea-sec" id="program">
+  <div class="ea-kicker"><b>05</b>Program</div>
+  <h2>Workshop program</h2>
+  <p>Two consecutive 90-minute sessions with a 15-minute break, built for interactivity, discussion, and turning insights into lasting outputs.</p>
 
-<h2>Call for Participation</h2>
+  <div class="ea-bar-scale"><div style="flex: 90">Session A <span>&middot; Sharing and Mapping</span></div><div class="is-gap" style="flex: 15"></div><div style="flex: 90">Session B <span>&middot; Stress-testing and Synthesis</span></div></div>
+  <div class="ea-bar ea-reveal" role="list">
+    <div class="ea-seg s-a s-tiny" style="flex: 5" role="listitem" title="0:00–0:05 Welcome"><div class="ea-seg-t">0:00</div><div class="ea-seg-n">Welcome</div></div>
+    <div class="ea-seg s-a" style="flex: 15" role="listitem" title="0:05–0:20 Framing talk"><div class="ea-seg-t">0:05</div><div class="ea-seg-n">Framing talk</div></div>
+    <div class="ea-seg s-a" style="flex: 35" role="listitem" title="0:20–0:55 Scenario lightning talks"><div class="ea-seg-t">0:20</div><div class="ea-seg-n">Scenario lightning talks</div></div>
+    <div class="ea-seg s-a" style="flex: 35" role="listitem" title="0:55–1:30 Breakout 1: Mapping"><div class="ea-seg-t">0:55</div><div class="ea-seg-n">Breakout 1: Mapping</div></div>
+    <div class="ea-seg s-break" style="flex: 15" role="listitem" title="1:30–1:45 Break"><div class="ea-seg-t">1:30</div><div class="ea-seg-n">Break</div></div>
+    <div class="ea-seg s-b" style="flex: 40" role="listitem" title="1:45–2:25 Breakout 2: Challenges"><div class="ea-seg-t">1:45</div><div class="ea-seg-n">Breakout 2: Challenges</div></div>
+    <div class="ea-seg s-b" style="flex: 35" role="listitem" title="2:25–3:00 Synthesis"><div class="ea-seg-t">2:25</div><div class="ea-seg-n">Synthesis</div></div>
+    <div class="ea-seg s-b" style="flex: 15" role="listitem" title="3:00–3:15 Next steps and community building"><div class="ea-seg-t">3:00</div><div class="ea-seg-n">Next steps</div></div>
+  </div>
+    <div class="ea-bar-end">3:15</div>
 
-<span class="highlight_text">Participation information will follow, stay tuned!</span>
+  <div class="ea-acts">
+    <div class="ea-act ea-reveal">
+      <div class="ea-act-meta">15 min &middot; Session A</div>
+      <h4>Framing talk</h4>
+      <p>The organizers collectively give a framing talk that puts their intentionally diverse perspectives into context with participants' input.</p>
+    </div>
+    <div class="ea-act ea-reveal">
+      <div class="ea-act-meta">35 min &middot; Session A</div>
+      <h4>Scenario lightning talks</h4>
+      <p>Participants present their scenario in about 90 seconds. Up to about 20 are presented live; all accepted scenarios are available as printed cards and on this website.</p>
+    </div>
+    <div class="ea-act ea-reveal">
+      <div class="ea-act-meta">35 min &middot; Session A</div>
+      <h4>Breakout 1: Mapping</h4>
+      <p>Starting from candidate dimensions, such as how proactive the agent is or how much body the task requires, groups position the printed scenarios, contest and propose dimensions, and work backward to the forms each requires.</p>
+    </div>
+    <div class="ea-act ea-reveal">
+      <div class="ea-act-meta">40 min &middot; Session B</div>
+      <h4>Breakout 2: Challenges</h4>
+      <p>Groups exchange scenarios and examine when and why each may break, recording the interaction or technical gap behind each failure and how one would know whether the agent actually helped.</p>
+    </div>
+    <div class="ea-act ea-reveal">
+      <div class="ea-act-meta">35 min &middot; Session B</div>
+      <h4>Synthesis</h4>
+      <p>The full group assembles the fragments into one design space map and places merged challenges where their supporting scenarios sit, revealing where energy concentrates.</p>
+    </div>
+    <div class="ea-act ea-reveal">
+      <div class="ea-act-meta">15 min &middot; Session B</div>
+      <h4>Next steps</h4>
+      <p>We plan the workshop report and agenda-setting publication, and set up ways to keep the community going.</p>
+    </div>
+  </div>
+
+  <div class="ea-after ea-reveal">
+    <ion-icon name="git-network-sharp"></ion-icon>
+    <div>
+      <h4>After the workshop</h4>
+      <p>Organizers consolidate the design space and distill the grand challenges into a workshop report, published here alongside a gallery of participant scenarios. Interested participants are invited to develop it into an agenda-setting publication as contributors.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= ORGANIZERS ================= -->
+<section class="ea-sec" id="organizers">
+  <div class="ea-kicker"><b>06</b>Team</div>
+  <h2>Organizers</h2>
+  <div class="ea-people">
+    {% for o in page.organizers %}
+    <div class="ea-person ea-reveal">
+      {% if o.website %}<a href="{{ o.website }}" target="_blank" rel="noopener">{% endif %}
+      <div class="ea-photo">{% if o.photo %}<img src="{{ o.photo | relative_url }}" alt="Photo of {{ o.name }}" loading="lazy" />{% endif %}</div>
+      <div class="ea-person-name">{{ o.name }}{% if o.website %}<ion-icon name="arrow-forward-sharp"></ion-icon>{% endif %}</div>
+      {% if o.website %}</a>{% endif %}
+      <div class="ea-person-aff">{{ o.role }}<br>{{ o.affiliation }}</div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+</div><!-- /wrap -->
+
+<!-- ================= CONTACT ================= -->
+<section class="ea-contact">
+  <div class="ea-wrap">
+    <div class="ea-contact-t">Questions? Reach out to Violet Han.</div>
+    <a class="ea-btn ea-btn--dark" href="mailto:{{ 'yinuoh@andrew.cmu.edu' | encode_email }}"><ion-icon name="mail-sharp"></ion-icon>Email Violet</a>
+  </div>
+</section>
+
+</div>
+
+<script>
+(function () {
+
+  // Countdown to the submission deadline (end of Feb 11, 2027, Anywhere on Earth)
+  var deadline = Date.UTC(2027, 1, 12, 12, 0, 0);
+  var days = Math.ceil((deadline - Date.now()) / 86400000);
+  if (days > 0) {
+    document.getElementById('ea-days').textContent = days;
+    document.getElementById('ea-count').hidden = false;
+  }
+
+  // Reveal sections as they scroll into view
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (!reduce && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('ea-js');
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll('.ea-reveal').forEach(function (el, i) {
+      el.style.transitionDelay = (i % 4) * 60 + 'ms';
+      io.observe(el);
+    });
+  }
+
+  // Highlight the current section in the sticky nav
+  var links = document.querySelectorAll('.ea-nav a:not(.ea-nav-cta)');
+  if ('IntersectionObserver' in window) {
+    var spy = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        links.forEach(function (a) { a.classList.toggle('is-active', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    links.forEach(function (a) { var t = document.querySelector(a.getAttribute('href')); if (t) spy.observe(t); });
+  }
+})();
+</script>
