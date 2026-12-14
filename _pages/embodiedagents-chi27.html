@@ -268,7 +268,7 @@ body { overflow-x: clip; }
 <!-- ================= HERO ================= -->
 <section class="ea-hero">
   <div class="ea-wrap">
-    <span class="ea-tag">CHI 2027 Workshop &middot; Pittsburgh</span>
+    <span class="ea-gtag">CHI 2027 Workshop &middot; Pittsburgh</span>
     <h1>Embodied Agents for Everyday Life<span class="ea-h1-sub">Mapping the Design Space and Grand Challenges</span></h1>
     <p class="ea-sub">Agents are about to jump off our screens and take on physical bodies. Join us to map where they belong in everyday life, and what it will take to get them there.</p>
     <div class="ea-hero-row">
@@ -297,6 +297,7 @@ body { overflow-x: clip; }
     <a href="#themes">Themes</a>
     <a href="#outcomes">Outcomes</a>
     <a href="#call-for-participation">Participate</a>
+    <a href="#gallery">Gallery</a>
     <a href="#program">Program</a>
     <a href="#organizers">Organizers</a>
     <a class="ea-nav-cta" href="#call-for-participation">Submit by Feb 11</a>
@@ -393,19 +394,20 @@ body { overflow-x: clip; }
     <h2>Call for participation</h2>
     <div class="ea-cfp">
       <div class="ea-reveal">
-        <p>Researchers and practitioners from academia and industry are invited to apply by submitting <strong>one interaction scenario</strong>: a one-page illustrated vignette of an everyday moment where an embodied agent could help, drawn from your own work or newly proposed.</p>
-        <p>Organizers select submissions for quality, relevance, and diversity of scenarios, embodiments, and perspectives. Accepted scenarios are presented as lightning talks, printed as cards for the mapping activities, and published in an online gallery. Interested participants are invited to contribute to an agenda-setting publication on the resulting design space and grand challenges.</p>
+        <p>Researchers and practitioners from academia and industry are invited to apply by submitting <strong>one interaction scenario card</strong>: an illustrated storyboard of an everyday moment where an embodied agent could help, drawn from your own work or newly proposed. The optional back of the card holds your thoughts on the workshop’s questions: forms and capabilities, interaction, studying and evaluating, and what makes it hard.</p>
+        <p>Organizers select submissions for quality, relevance, and diversity of scenarios, embodiments, and perspectives. Accepted scenarios are presented as lightning talks, printed as cards for the mapping activities, and published in the online <a href="#gallery">scenario gallery</a>. Interested participants are invited to contribute to an agenda-setting publication on the resulting design space and grand challenges.</p>
         <p>We expect 30 to 40 participants. At least one author of each accepted submission must register for the workshop and attend in person. CHI 2027 workshops are open to all conference attendees, so others can also join the scenario discussions, while accepted participants receive priority seating.</p>
       </div>
       <div class="ea-reveal">
         <ol class="ea-steps">
-          <li><div><b>Grab the template</b>A one-page format for your scenario.</div></li>
-          <li><div><b>Illustrate one everyday moment</b>Where an embodied agent could help, from your own work or newly imagined.</div></li>
+          <li><div><b>Grab the template</b>A two-sided card in PowerPoint or LaTeX (upload the .zip to Overleaf as a new project). See the <a href="/assets/events/2027-chi-workshop/scenario-card/embodiedagents-chi27-scenario-card-example.pdf">example card</a>.</div></li>
+          <li><div><b>Illustrate one everyday moment</b>3&ndash;6 panels with one sentence each, from your own work or newly imagined. The back is optional.</div></li>
           <li><div><b>Submit by Feb 11, 2027</b>Along with a short background survey that helps us mix discussion groups.</div></li>
         </ol>
         <div class="ea-dark-btns">
-          <!-- TODO: replace href with the scenario template link and remove is-disabled -->
-          <a class="ea-btn ea-btn--g is-disabled" href="#"><ion-icon name="download-sharp"></ion-icon>Template &middot; soon</a>
+          <a class="ea-btn ea-btn--g" href="/assets/events/2027-chi-workshop/scenario-card/embodiedagents-chi27-scenario-card.pptx" download><ion-icon name="download-sharp"></ion-icon>PowerPoint template</a>
+          <a class="ea-btn ea-btn--g" href="/assets/events/2027-chi-workshop/scenario-card/embodiedagents-chi27-scenario-card-latex.zip" download><ion-icon name="download-sharp"></ion-icon>LaTeX template (.zip)</a>
+          <a class="ea-btn" href="/assets/events/2027-chi-workshop/scenario-card/embodiedagents-chi27-scenario-card-blank.pdf" target="_blank"><ion-icon name="document-outline"></ion-icon>Blank card (PDF)</a>
           <!-- TODO: replace href with the submission form link and remove is-disabled -->
           <a class="ea-btn is-disabled" href="#"><ion-icon name="send-sharp"></ion-icon>Submission form &middot; soon</a>
         </div>
@@ -423,6 +425,73 @@ body { overflow-x: clip; }
 </section>
 
 <div class="ea-wrap">
+
+<!-- ================= SCENARIO GALLERY (from _data/ea27_scenarios.yml) ================= -->
+{% assign ea_cards = site.data.ea27_scenarios %}
+{% if ea_cards and ea_cards.size > 0 %}
+<section class="ea-sec" id="gallery">
+  <div class="ea-kicker"><b>&rarr;</b>Gallery</div>
+  <h2>Scenario gallery</h2>
+  <p class="ea-gal-intro">Click a card to flip it: the front tells the scenario, the back holds the authors’ thoughts, when they included them.{% assign ea_sample = ea_cards | where: "sample", true %}{% if ea_sample.size > 0 %} <em>Sample cards shown; accepted scenarios appear here after Feb 25, 2027.</em>{% endif %}</p>
+  <div class="ea-gal-filters" id="ea-gal-filters"></div>
+  <div class="ea-gal" id="ea-gal">
+    {% for c in ea_cards %}
+    <figure class="ea-gal-item" data-tags="{{ c.setting }}|{{ c.embodiment }}">
+      <div class="ea-flip" tabindex="0" role="button" aria-label="{{ c.title }}: flip card">
+        <div class="ea-flip-in">
+          <div class="ea-face"><img src="{{ c.front }}" alt="{{ c.title }}, front of card" loading="lazy"></div>
+          <div class="ea-face ea-face--back">{% if c.back %}<img src="{{ c.back }}" alt="{{ c.title }}, back of card" loading="lazy">{% else %}<div class="ea-face-empty"><b>{{ c.title }}</b><span>The authors kept this one to the front.</span></div>{% endif %}</div>
+        </div>
+      </div>
+      <figcaption><span><span class="ea-gtag">{{ c.setting }}</span><span class="ea-gtag">{{ c.embodiment }}</span></span><span class="ea-flip-hint">{% if c.back %}Flip for thoughts &#8635;{% else %}Front only{% endif %}</span></figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+<style>
+.ea-gal-intro { color: #444; max-width: 760px; }
+.ea-gal-filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 6px 0 18px; }
+.ea-gal-filters button { font-size: 12px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; border: 2px solid var(--ink); background: transparent; color: var(--ink); padding: 7px 12px; cursor: pointer; }
+.ea-gal-filters button.is-on, .ea-gal-filters button:hover { background: var(--ink); color: #fff; }
+.ea-gal { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+.ea-gal-item { margin: 0; }
+.ea-flip { perspective: 1600px; cursor: pointer; outline: none; }
+.ea-flip:focus-visible .ea-flip-in { box-shadow: 0 0 0 3px var(--g); }
+.ea-flip-in { position: relative; aspect-ratio: 16 / 9; transition: transform .6s cubic-bezier(.2,.7,.2,1); transform-style: preserve-3d; border: 1px solid var(--line); }
+.ea-flip.is-flipped .ea-flip-in { transform: rotateY(180deg); }
+.ea-face { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; background: #fff; overflow: hidden; }
+.ea-face img { width: 100% !important; height: 100% !important; max-width: none; object-fit: contain; display: block; margin: 0; }
+.ea-face--back { transform: rotateY(180deg); }
+.ea-face-empty { height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px; color: var(--muted); background: var(--soft); text-align: center; padding: 20px; }
+.ea-gal-item figcaption { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 10px; font-size: 12px; }
+.ea-gal-item .ea-gtag { display: inline-block; border: 1px solid #ccc; background: #fff; padding: 3px 8px; margin: 0 6px 4px 0; color: #444; font-size: 12px; letter-spacing: .3px; text-transform: none; font-weight: 400; }
+.ea-flip-hint { font-weight: 700; letter-spacing: 1px; text-transform: uppercase; white-space: nowrap; }
+@media (max-width: 900px) { .ea-gal { grid-template-columns: 1fr; } }
+@media (prefers-reduced-motion: reduce) { .ea-flip-in { transition: none; } }
+</style>
+<script>
+(function () {
+  var gal = document.getElementById('ea-gal'); if (!gal) return;
+  var items = [].slice.call(gal.querySelectorAll('.ea-gal-item'));
+  items.forEach(function (it) {
+    var f = it.querySelector('.ea-flip');
+    var flip = function () { f.classList.toggle('is-flipped'); };
+    f.addEventListener('click', flip);
+    f.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); flip(); } });
+  });
+  var tags = ['All']; items.forEach(function (it) { it.dataset.tags.split('|').forEach(function (t) { if (t && tags.indexOf(t) < 0) tags.push(t); }); });
+  var bar = document.getElementById('ea-gal-filters');
+  tags.forEach(function (t, i) {
+    var b = document.createElement('button'); b.type = 'button'; b.textContent = t; if (!i) b.className = 'is-on';
+    b.addEventListener('click', function () {
+      [].forEach.call(bar.children, function (x) { x.classList.toggle('is-on', x === b); });
+      items.forEach(function (it) { it.style.display = (t === 'All' || it.dataset.tags.split('|').indexOf(t) >= 0) ? '' : 'none'; });
+    });
+    bar.appendChild(b);
+  });
+})();
+</script>
+{% endif %}
 
 <!-- ================= PROGRAM ================= -->
 <section class="ea-sec" id="program">
