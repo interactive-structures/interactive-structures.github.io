@@ -1,18 +1,5 @@
 # Scenario gallery for the CHI 2027 Embodied Agents workshop page.
 # One entry per accepted card. Images go in /assets/events/2027-chi-workshop/gallery/
 # (export each PDF page as a ~1600 px wide JPEG). Leave `back` empty if the authors skipped the back.
-# The two entries below are SAMPLES for previewing the layout; replace them with accepted cards.
-- title: The Stapler That Comes to You
-  authors: Homer Simpson, Marge Simpson
-  setting: Office
-  embodiment: Augmented everyday objects
-  front: /assets/events/2027-chi-workshop/gallery/sample-stapler-front.jpg
-  back: /assets/events/2027-chi-workshop/gallery/sample-stapler-back.jpg
-  sample: true
-- title: Hands Full at the Front Door
-  authors: Homer Simpson, Marge Simpson
-  setting: Home
-  embodiment: Actuated everyday objects
-  front: /assets/events/2027-chi-workshop/gallery/sample-door-front.jpg
-  back:
-  sample: true
+# The gallery section on the page stays hidden while this list is empty.
+[]
